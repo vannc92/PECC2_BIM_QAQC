@@ -7,7 +7,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .providers import SnapshotError, SnapshotProvider
+from .providers import NavisExportProvider, SnapshotError, SnapshotProvider
 from .reporting import export_all
 from .review import build_findings, load_decisions
 from .rules import load_profile, run_rules
@@ -23,9 +23,20 @@ def _validate(a) -> int:
     return 0
 
 
+def _load(a):
+    if a.tree or a.props or a.manifest:
+        if not (a.tree and a.props and a.manifest):
+            raise SnapshotError("--tree, --props and --manifest are all required together")
+        return NavisExportProvider(a.tree, a.props, a.manifest, group_paths=a.group_path,
+                                   group_depth=a.group_depth).load()
+    if not a.snapshot:
+        raise SnapshotError("give a snapshot JSON or --tree/--props/--manifest")
+    return SnapshotProvider(a.snapshot).load()
+
+
 def _run(a) -> int:
     try:
-        snap = SnapshotProvider(a.snapshot).load()
+        snap = _load(a)
         prof = load_profile(a.profile)
         dec = load_decisions(a.decisions) if a.decisions else {}
         run = run_rules(snap, prof, dec.get("manual"))
@@ -51,8 +62,13 @@ def main(argv=None) -> int:
     v.add_argument("snapshot")
     v.set_defaults(fn=_validate)
     r = sub.add_parser("run")
-    r.add_argument("snapshot")
     r.add_argument("profile")
+    r.add_argument("--snapshot", help="offline snapshot JSON")
+    r.add_argument("--tree", help="export_tree CSV")
+    r.add_argument("--props", help="export_tree props CSV")
+    r.add_argument("--manifest", help="acquisition manifest JSON")
+    r.add_argument("--group-depth", type=int, help="tree depth of asset groups (reviewer-confirmed)")
+    r.add_argument("--group-path", action="append", help="explicit asset group path (repeatable)")
     r.add_argument("--out", default="output")
     r.add_argument("--decisions", help="reviewer decisions JSON")
     r.add_argument("--rev", default="pending", help="document revision (controlled input)")

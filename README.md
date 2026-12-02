@@ -10,7 +10,8 @@ No model data or real project files belong in this repository.
     pip install -e .[dev]
     pytest
     pecc2-qaqc validate_snapshot tests/fixtures/snapshot_ok.json
-    pecc2-qaqc run tests/fixtures/snapshot_ok.json config/profiles/om4-working.json --out output
+    pecc2-qaqc run config/profiles/om4-working.json --snapshot tests/fixtures/snapshot_ok.json --out output
+    pecc2-qaqc run config/profiles/om4-working.json --tree T.csv --props P.csv --manifest M.json --group-depth 1 --out output
 
 ## Reviewer decisions
 

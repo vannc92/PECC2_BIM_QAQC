@@ -111,7 +111,7 @@ def test_cli_end_to_end_draft_only_confirmed(tmp_path):
         "F-G07-TAGUNQ": {"decision": "omit", "reviewer": "Văn", "reason": "đã trao đổi"}}},
         ensure_ascii=False), encoding="utf-8")
     out = tmp_path / "out"
-    rc = main(["run", str(FX / "snapshot_bad.json"), str(PROFILE), "--out", str(out),
+    rc = main(["run", str(PROFILE), "--snapshot", str(FX / "snapshot_bad.json"), "--out", str(out),
                "--decisions", str(dec), "--rev", "A"])
     assert rc == 0
     d = next(out.iterdir())
@@ -129,6 +129,6 @@ def test_cli_end_to_end_draft_only_confirmed(tmp_path):
 
 def test_cli_no_confirmed_means_no_docx_and_errors_return_2(tmp_path, capsys):
     out = tmp_path / "out"
-    assert main(["run", str(FX / "snapshot_bad.json"), str(PROFILE), "--out", str(out)]) == 0
+    assert main(["run", str(PROFILE), "--snapshot", str(FX / "snapshot_bad.json"), "--out", str(out)]) == 0
     assert not list(next(out.iterdir()).glob("*.docx"))
-    assert main(["run", str(tmp_path / "missing.json"), str(PROFILE), "--out", str(out)]) == 2
+    assert main(["run", str(PROFILE), "--snapshot", str(tmp_path / "missing.json"), "--out", str(out)]) == 2
