@@ -11,3 +11,15 @@ No model data or real project files belong in this repository.
     pytest
     pecc2-qaqc validate_snapshot tests/fixtures/snapshot_ok.json
     pecc2-qaqc run tests/fixtures/snapshot_ok.json config/profiles/om4-working.json --out output
+
+## Reviewer decisions
+
+`--decisions d.json` supplies reviewer input (never auto-generated):
+
+    {"findings": {"F-G07-ID5": {"decision": "confirm|clarify|omit", "reviewer": "...",
+                                "reason": "...", "severity": "Major"}},
+     "manual":   {"G05-MANUAL": {"result": "PASS|FAIL|N/A", "evidence": "GA-101", "reviewer": "..."}}}
+
+Only `confirm`ed findings reach `comment_sheet_DRAFT.docx` (Com. Status `O`, supplier response and
+App. Status blank). Omit/clarify need a reason; severity changes need a reason; manual PASS/FAIL need
+evidence, N/A needs an explanation.

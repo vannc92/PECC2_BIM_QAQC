@@ -59,5 +59,16 @@
     }
    }
   }
- ]
+ ],
+ "meta": {
+  "manifest": {
+   "expected": [
+    "OMON-CO2.nwd"
+   ],
+   "submitted": [
+    "OMON-CO2.nwd",
+    "notes.pdf"
+   ]
+  }
+ }
 }

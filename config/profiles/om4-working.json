@@ -2,21 +2,144 @@
   "profile_id": "OM4-working",
   "version": "0.1.0",
   "rules": [
-    {"rule_id": "G03-UNITS", "gate": "G03", "name": "Document units declared and expected",
-     "check": "document_units", "allowed": ["Meters", "Millimeters"],
-     "requirement_status": "pending", "basis_document": "TBD", "enabled": true},
-    {"rule_id": "G07-ID5", "gate": "G07",
-     "name": "Five core identification fields present (BEP 5.5.2)",
-     "check": "required_props", "requirement_status": "working",
-     "basis_document": "Overall BEP Rev. D", "basis_section": "5.5.2",
-     "fields": [
-       {"name": "Model Name", "aliases": ["Model Name"]},
-       {"name": "Tag Number", "aliases": ["Tag Number", "KKS"]},
-       {"name": "Description", "aliases": ["Description"]},
-       {"name": "System Code", "aliases": ["System Code"]},
-       {"name": "Location Code", "aliases": ["Location Code"]}]},
-    {"rule_id": "G07-TAGUNQ", "gate": "G07", "name": "Tag unique at asset-group level",
-     "check": "unique_value", "aliases": ["Tag Number", "KKS"],
-     "requirement_status": "working", "basis_document": "Overall BEP Rev. D"}
+    {
+      "rule_id": "G01-MANIFEST",
+      "gate": "G01",
+      "name": "Submission complete against confirmed deliverable list",
+      "check": "manifest_files",
+      "required_extensions": [
+        ".nwd"
+      ],
+      "requirement_status": "working",
+      "basis_document": "Vendor BIM Submission QA/QC Procedure R0",
+      "severity_suggestion": "Major",
+      "unverified_reason": "no reviewer-confirmed deliverable list (meta.manifest.expected)",
+      "comment_template": "Submission incomplete: {count} required item(s) missing. Please resubmit the complete package."
+    },
+    {
+      "rule_id": "G02-FILENAME",
+      "gate": "G02",
+      "name": "Document name matches confirmed naming profile",
+      "check": "filename_pattern",
+      "pattern": "TBD",
+      "requirement_status": "pending",
+      "basis_document": "TBD (confirm with DC)",
+      "severity_suggestion": "Minor",
+      "unverified_reason": "naming pattern not yet confirmed",
+      "comment_template": "File name does not follow the project naming convention. Please rename."
+    },
+    {
+      "rule_id": "G03-UNITS",
+      "gate": "G03",
+      "name": "Document units declared and expected",
+      "check": "document_units",
+      "allowed": [
+        "Meters",
+        "Millimeters"
+      ],
+      "requirement_status": "pending",
+      "basis_document": "TBD",
+      "enabled": true
+    },
+    {
+      "rule_id": "G07-ID5",
+      "gate": "G07",
+      "name": "Five core identification fields present (BEP 5.5.2)",
+      "check": "required_props",
+      "requirement_status": "working",
+      "basis_document": "Overall BEP Rev. D",
+      "basis_section": "5.5.2",
+      "fields": [
+        {
+          "name": "Model Name",
+          "aliases": [
+            "Model Name"
+          ]
+        },
+        {
+          "name": "Tag Number",
+          "aliases": [
+            "Tag Number",
+            "KKS"
+          ]
+        },
+        {
+          "name": "Description",
+          "aliases": [
+            "Description"
+          ]
+        },
+        {
+          "name": "System Code",
+          "aliases": [
+            "System Code"
+          ]
+        },
+        {
+          "name": "Location Code",
+          "aliases": [
+            "Location Code"
+          ]
+        }
+      ],
+      "severity_suggestion": "Major",
+      "comment_template": "Asset information incomplete: {count} asset(s) lack one or more of the five core identification fields (Model Name, Tag Number, Description, System Code, Location Code). Please complete per BEP 5.5.2 and resubmit."
+    },
+    {
+      "rule_id": "G07-TAGUNQ",
+      "gate": "G07",
+      "name": "Tag unique at asset-group level",
+      "check": "unique_value",
+      "aliases": [
+        "Tag Number",
+        "KKS"
+      ],
+      "requirement_status": "working",
+      "basis_document": "Overall BEP Rev. D",
+      "severity_suggestion": "Major",
+      "comment_template": "Duplicate Tag Number on {count} asset(s). Tags must be unique per asset; please correct."
+    },
+    {
+      "rule_id": "G04-COPYNAMES",
+      "gate": "G04",
+      "name": "No copied/placeholder object names",
+      "check": "forbidden_labels",
+      "forbidden_patterns": [
+        "(?i)\\bcopy\\b",
+        "\\(\\d+\\)$"
+      ],
+      "requirement_status": "working",
+      "basis_document": "Overall BEP Rev. D",
+      "severity_suggestion": "Minor",
+      "comment_template": "{count} object(s) carry copied/placeholder names. Please give them proper names."
+    },
+    {
+      "rule_id": "G04-REPEAT",
+      "gate": "G04",
+      "name": "No repeated object names under the same parent",
+      "check": "repeated_labels",
+      "requirement_status": "working",
+      "basis_document": "Overall BEP Rev. D",
+      "severity_suggestion": "Observation",
+      "comment_template": "{count} object(s) share the same name under one parent. Please review."
+    },
+    {
+      "rule_id": "G05-MANUAL",
+      "gate": "G05",
+      "name": "Model-to-drawing consistency (manual)",
+      "check": "manual",
+      "requirement_status": "working",
+      "basis_document": "Vendor BIM Submission QA/QC Procedure R0",
+      "unverified_reason": "manual reviewer verification required"
+    },
+    {
+      "rule_id": "G06-MANUAL",
+      "gate": "G06",
+      "name": "Coordination summary reviewed (manual)",
+      "check": "manual",
+      "requirement_status": "working",
+      "basis_document": "Vendor BIM Submission QA/QC Procedure R0",
+      "unverified_reason": "manual reviewer verification required"
+    }
   ]
 }

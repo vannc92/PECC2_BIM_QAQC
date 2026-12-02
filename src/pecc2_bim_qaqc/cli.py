@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .providers import SnapshotError, SnapshotProvider
+from .reporting import export_all
+from .review import build_findings, load_decisions
 from .rules import load_profile, run_rules
 
 
@@ -25,19 +27,20 @@ def _run(a) -> int:
     try:
         snap = SnapshotProvider(a.snapshot).load()
         prof = load_profile(a.profile)
-        run = run_rules(snap, prof)
-    except (SnapshotError, ValueError, OSError) as e:
+        dec = load_decisions(a.decisions) if a.decisions else {}
+        run = run_rules(snap, prof, dec.get("manual"))
+        findings = build_findings(run, prof, dec)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        out = Path(a.out) / f"run_{stamp}"
+        written = export_all(run, findings, prof, out, rev=a.rev)
+    except (SnapshotError, ValueError, OSError, RuntimeError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = Path(a.out) / f"run_{stamp}"
-    out.mkdir(parents=True, exist_ok=False)  # never overwrite
-    (out / "run_manifest.json").write_text(
-        json.dumps(dataclasses.asdict(run), indent=2, ensure_ascii=False, default=str),
-        encoding="utf-8")
     for r in run.results:
-        print(f"{r.gate} {r.rule_id:<10} {r.result.value:<10} {r.reason}")
-    print(f"-> {out}")
+        print(f"{r.gate} {r.rule_id:<14} {r.result.value:<10} {r.reason}")
+    conf = sum(f.comment_eligible for f in findings)
+    print(f"findings: {len(findings)}, confirmed for comment sheet: {conf}")
+    print(f"-> {out}: {', '.join(written)}")
     return 0
 
 
@@ -51,6 +54,8 @@ def main(argv=None) -> int:
     r.add_argument("snapshot")
     r.add_argument("profile")
     r.add_argument("--out", default="output")
+    r.add_argument("--decisions", help="reviewer decisions JSON")
+    r.add_argument("--rev", default="pending", help="document revision (controlled input)")
     r.set_defaults(fn=_run)
     a = p.parse_args(argv)
     return a.fn(a)
