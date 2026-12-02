@@ -1,0 +1,89 @@
+{
+ "schema_version": "1",
+ "acquired_at": "2026-01-01T00:00:00Z",
+ "document_name": "SYNTHETIC.nwd",
+ "units": "Meters",
+ "complete": true,
+ "assets": [
+  {
+   "asset_id": "A1",
+   "tree_path": "0/1",
+   "label": "Asset 1",
+   "props": {
+    "Model Name": {
+     "state": "value",
+     "value": "CO2-VESSEL"
+    },
+    "Tag Number": {
+     "state": "value",
+     "value": "T-001"
+    },
+    "Description": {
+     "state": "value",
+     "value": "Vessel"
+    },
+    "System Code": {
+     "state": "value",
+     "value": "CO2"
+    },
+    "Location Code": {
+     "state": "value",
+     "value": "BLD1"
+    }
+   }
+  },
+  {
+   "asset_id": "A2",
+   "tree_path": "0/2",
+   "label": "Asset 2",
+   "props": {
+    "Model Name": {
+     "state": "value",
+     "value": "CO2-VESSEL"
+    },
+    "Tag Number": {
+     "state": "value",
+     "value": "T-001"
+    },
+    "Description": {
+     "state": "value",
+     "value": "Vessel"
+    },
+    "System Code": {
+     "state": "value",
+     "value": ""
+    },
+    "Location Code": {
+     "state": "value",
+     "value": "BLD1"
+    }
+   }
+  },
+  {
+   "asset_id": "A3",
+   "tree_path": "0/3",
+   "label": "Asset 3",
+   "props": {
+    "Model Name": {
+     "state": "value",
+     "value": "CO2-VESSEL"
+    },
+    "Tag Number": {
+     "state": "value",
+     "value": "T-003"
+    },
+    "Description": {
+     "state": "value",
+     "value": "Vessel"
+    },
+    "System Code": {
+     "state": "value",
+     "value": "CO2"
+    },
+    "Location Code": {
+     "state": "read_error"
+    }
+   }
+  }
+ ]
+}
