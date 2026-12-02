@@ -147,6 +147,8 @@ def run_rules(snap: Snapshot, profile: dict, manual: dict | None = None) -> Revi
                       "reviewer must confirm before FAIL")
         elif unverified:
             res, reason = Status.UNVERIFIED, f"{unverified} item(s) unreadable"
+        elif checked == 0:
+            res, reason = Status.UNVERIFIED, "no readable values to check"
         else:
             res, reason = Status.PASS, f"{checked} checked"
         if rule["check"] == "manual":

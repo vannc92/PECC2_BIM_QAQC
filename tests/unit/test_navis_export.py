@@ -1,5 +1,6 @@
 import csv
 import json
+from pathlib import Path
 
 import pytest
 
@@ -91,3 +92,20 @@ def test_cli_run_from_export_pair(files, tmp_path):
     m = json.loads((next(out.iterdir()) / "run_manifest.json").read_text(encoding="utf-8"))
     assert m["source_mode"] == "offline_export"
     assert main(["run", str(prof), "--tree", "x", "--out", str(out)]) == 2
+
+
+def test_group_parent_selection_and_name_pseudo_prop(files):
+    s = prov(files, group_depth=None, group_parents=["0/1/0/0"]).load()
+    assert [a.asset_id for a in s.assets] == ["0/1/0/0/0", "0/1/0/0/1"]
+    assert s.assets[0].props["@name"].value == "/N2-BRANCH-A"
+
+
+def test_zero_checked_is_unverified_not_pass(files):
+    from pecc2_bim_qaqc.models import AssetRecord, Status
+    from pecc2_bim_qaqc.providers import SnapshotProvider
+    from pecc2_bim_qaqc.rules import load_profile, run_rules
+    root = Path(__file__).resolve().parents[2]
+    snap = SnapshotProvider(root / "tests" / "fixtures" / "snapshot_ok.json").load()
+    snap.assets = [AssetRecord("X", "0/1", "n")]  # no tag props at all
+    res = {r.rule_id: r for r in run_rules(snap, load_profile(root / "config/profiles/om4-working.json")).results}
+    assert res["G07-TAGUNQ"].result is Status.UNVERIFIED
