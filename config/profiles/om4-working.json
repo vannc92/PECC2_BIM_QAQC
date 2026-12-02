@@ -21,9 +21,9 @@
       "gate": "G02",
       "name": "Document name matches confirmed naming profile",
       "check": "filename_pattern",
-      "pattern": "TBD",
-      "requirement_status": "pending",
-      "basis_document": "TBD (confirm with DC)",
+      "pattern": "OM4-P2-[A-Z0-9]{2,4}-BIM-[A-Z0-9]{3}-[A-Z]{2}-\\d{4}(\\.(nwd|nwc|rvt|ifc))?",
+      "requirement_status": "working",
+      "basis_document": "Naming example from BIM Manager 2026-12-02: OM4-P2-CD-BIM-QJA-ME-0001 (segments inferred, confirm with DC)",
       "severity_suggestion": "Minor",
       "unverified_reason": "naming pattern not yet confirmed",
       "comment_template": "File name does not follow the project naming convention. Please rename."

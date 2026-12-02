@@ -36,9 +36,21 @@ def test_g01_pass_missing_and_unconfirmed():
     assert run(s)[0]["G01-MANIFEST"].result is Status.UNVERIFIED  # no confirmed list
 
 
+def test_g02_om4_pattern_accepts_example_and_flags_old_name():
+    s = ok()
+    s.document_name = "OM4-P2-CD-BIM-QJA-ME-0001.nwd"
+    assert run(s)[0]["G02-FILENAME"].result is Status.PASS
+    s.document_name = "OMON-CO2-261125.nwd"
+    r = run(s)[0]["G02-FILENAME"]
+    assert r.failed_ids == ["OMON-CO2-261125.nwd"]
+    assert r.result is Status.UNVERIFIED  # pattern basis is 'working'
+
+
 def test_g02_pending_pattern_is_unverified_then_checks():
     s = ok()
-    assert run(s)[0]["G02-FILENAME"].result is Status.UNVERIFIED
+    prof0 = load_profile(PROFILE)
+    next(x for x in prof0["rules"] if x["rule_id"] == "G02-FILENAME")["pattern"] = "TBD"
+    assert run(s, prof0)[0]["G02-FILENAME"].result is Status.UNVERIFIED
     prof = load_profile(PROFILE)
     g = next(x for x in prof["rules"] if x["rule_id"] == "G02-FILENAME")
     g.update(pattern=r"OMON-.*\.nwd", requirement_status="approved")
