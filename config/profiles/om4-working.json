@@ -1,0 +1,22 @@
+{
+  "profile_id": "OM4-working",
+  "version": "0.1.0",
+  "rules": [
+    {"rule_id": "G03-UNITS", "gate": "G03", "name": "Document units declared and expected",
+     "check": "document_units", "allowed": ["Meters", "Millimeters"],
+     "requirement_status": "pending", "basis_document": "TBD", "enabled": true},
+    {"rule_id": "G07-ID5", "gate": "G07",
+     "name": "Five core identification fields present (BEP 5.5.2)",
+     "check": "required_props", "requirement_status": "working",
+     "basis_document": "Overall BEP Rev. D", "basis_section": "5.5.2",
+     "fields": [
+       {"name": "Model Name", "aliases": ["Model Name"]},
+       {"name": "Tag Number", "aliases": ["Tag Number", "KKS"]},
+       {"name": "Description", "aliases": ["Description"]},
+       {"name": "System Code", "aliases": ["System Code"]},
+       {"name": "Location Code", "aliases": ["Location Code"]}]},
+    {"rule_id": "G07-TAGUNQ", "gate": "G07", "name": "Tag unique at asset-group level",
+     "check": "unique_value", "aliases": ["Tag Number", "KKS"],
+     "requirement_status": "working", "basis_document": "Overall BEP Rev. D"}
+  ]
+}
